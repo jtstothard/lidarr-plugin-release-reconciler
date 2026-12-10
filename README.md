@@ -22,13 +22,11 @@ dotnet test tests/Lidarr.Plugin.ReleaseReconciler.Test/Lidarr.Plugin.ReleaseReco
 
 ## Install
 
-Copy the built plugin files into:
+In Lidarr, go to **System → Plugins**, paste `https://github.com/jtstothard/lidarr-plugin-release-reconciler`, install, and restart.
 
-```
-/mnt/user/appdata/lidarr/plugins/jtstothard/Lidarr.Plugin.ReleaseReconciler/
-```
+Lidarr's installer picks the release asset named after its runtime: Lidarr 3 (.NET 8) takes `Lidarr.Plugin.ReleaseReconciler.net8.0.zip`, Lidarr 4 (.NET 10) takes `Lidarr.Plugin.ReleaseReconciler.net10.0.zip`. Every release must carry both; they hold the same build. v0.1.3's DLL resolves every Lidarr type and member it references on Lidarr 4.0.0.5236 and 4.0.0.5292 (ABI scan, 2026-12-10).
 
-At minimum, deploy the release zip contents there and restart Lidarr.
+To install by hand, unzip the release into the folder the installer uses, `plugins/jtstothard/lidarr-plugin-release-reconciler/` under Lidarr's config directory, and restart. Don't use another folder name: the installer would add a second copy beside it.
 
 
 ## Compatibility Note
